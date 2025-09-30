@@ -17,6 +17,8 @@ public class RubyController : MonoBehaviour
 
     Animator anim;
     Vector2 lookDirection = new Vector2(1f,0);
+
+    public GameObject prefab;
     void Start()
     {
         rb=GetComponent<Rigidbody2D>();
@@ -48,6 +50,9 @@ public class RubyController : MonoBehaviour
                 isInvincible = false;
             }
         }
+        if(Input.GetKeyDown(KeyCode.C)){
+            Launch();
+        }
     }
     public void ChangeHealth(int amount){
         if(amount < 0){
@@ -58,5 +63,15 @@ public class RubyController : MonoBehaviour
         }
         currentHealth = Mathf.Clamp(currentHealth + amount,0,maxHealth);
         Debug.Log(currentHealth + "/" + maxHealth);
+    }
+    void Launch(){
+        GameObject cogBullet= Instantiate(
+            prefab,
+            rb.position+Vector2.up*0.5f,
+            Quaternion.identity
+            );
+        CogBulletController cogCon = cogBullet.GetComponent<CogBulletController>();
+        cogCon.Launch(lookDirection,5f);
+        anim.SetTrigger("Launch");
     }
 }
